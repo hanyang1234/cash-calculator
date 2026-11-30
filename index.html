@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="description" content="Count US bills and see the total value as you type.">
 <meta name="color-scheme" content="light dark">
 <title>Cash Counter</title>
@@ -39,7 +39,11 @@
   * { box-sizing: border-box; }
 
   /* Scales all text; 112.5% is 18px at the usual browser setting. */
-  html { font-size: 112.5%; }
+  html {
+    font-size: 112.5%;
+    /* Keeps a focused field clear of the total and the bottom of the screen. */
+    scroll-padding: 10rem 0 1rem;
+  }
 
   body {
     margin: 0;
@@ -153,6 +157,19 @@
 
   [hidden] { display: none; }
 
+  /* Use less height on small screens, without shrinking the total itself. */
+  @media (max-width: 480px), (max-height: 500px) {
+    html { scroll-padding-top: 8rem; }
+    .total {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 16px;
+      padding-block: 8px;
+    }
+    #total { grid-row: 2; grid-column: 1 / -1; }
+    #summary { grid-row: 1; grid-column: 2; margin: 0; text-align: right; }
+  }
+
   @media (max-width: 420px) {
     body { padding-top: 24px; }
     .row { grid-template-columns: 56px 108px minmax(0, 1fr); column-gap: 10px; padding-inline: 14px; }
@@ -264,6 +281,27 @@
     update();
     rows[0].input.focus();
   });
+
+  // A phone keyboard can move the visible part of the page without scrolling
+  // the page itself, which leaves the sticky total off screen. Move the total
+  // down to match. Skip this during pinch zoom, when an enlarged total could
+  // cover the fields.
+  const totalBar = document.querySelector(".total");
+  const viewport = window.visualViewport;
+  let totalShift = 0;
+
+  function keepTotalVisible() {
+    const zoomed = Math.abs(viewport.scale - 1) > 0.01;
+    const stickyTop = totalBar.getBoundingClientRect().top - totalShift;
+    totalShift = zoomed ? 0 : Math.max(0, viewport.offsetTop - stickyTop);
+    totalBar.style.transform = totalShift ? `translateY(${totalShift}px)` : "";
+  }
+
+  if (viewport) {
+    viewport.addEventListener("resize", keepTotalVisible);
+    viewport.addEventListener("scroll", keepTotalVisible);
+    window.addEventListener("scroll", keepTotalVisible, { passive: true });
+  }
 
   // Recalculate if the browser restores earlier entries.
   window.addEventListener("pageshow", update);
