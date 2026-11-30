@@ -38,6 +38,9 @@
 
   * { box-sizing: border-box; }
 
+  /* Scales all text; 112.5% is 18px at the usual browser setting. */
+  html { font-size: 112.5%; }
+
   body {
     margin: 0;
     padding: 40px 16px;
@@ -46,7 +49,7 @@
     font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 
-  main { max-width: 540px; margin: 0 auto; }
+  main { max-width: 600px; margin: 0 auto; }
 
   h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; }
 
@@ -68,7 +71,7 @@
     color: var(--on-accent);
   }
 
-  .total-label { font-size: 0.9rem; }
+  .total-label { font-size: 1rem; }
 
   #total {
     display: block;
@@ -80,11 +83,11 @@
     overflow-wrap: anywhere;
   }
 
-  #summary { margin: 4px 0 0; font-size: 0.9rem; }
+  #summary { margin: 4px 0 0; font-size: 1rem; }
 
   .row {
     display: grid;
-    grid-template-columns: 68px 112px minmax(0, 1fr);
+    grid-template-columns: 76px 136px minmax(0, 1fr);
     align-items: center;
     gap: 4px 16px;
     padding: 10px 20px;
@@ -130,7 +133,7 @@
     overflow-wrap: anywhere;
   }
 
-  .error { grid-column: 1 / -1; margin: 0; color: var(--error); font-size: 0.875rem; }
+  .error { grid-column: 1 / -1; margin: 0; color: var(--error); font-size: 0.95rem; }
 
   .actions { padding: 14px 20px; text-align: right; }
 
@@ -152,7 +155,8 @@
 
   @media (max-width: 420px) {
     body { padding-top: 24px; }
-    .row { grid-template-columns: 56px 92px minmax(0, 1fr); column-gap: 12px; padding-inline: 14px; }
+    .row { grid-template-columns: 56px 108px minmax(0, 1fr); column-gap: 10px; padding-inline: 14px; }
+    input { padding-inline: 8px; }
     .total, .actions { padding-inline: 14px; }
   }
 </style>
